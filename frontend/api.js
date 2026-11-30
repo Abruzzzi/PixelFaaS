@@ -73,11 +73,54 @@ window.PixelFaaSAPI = (() => {
                 }
                 break;
 
-            case "watermark":
-                params.set("text", "PixelFaaS");
-                params.set("position", "bottom-right");
-                params.set("opacity", "60");
+            case "watermark": {
+                const text = value("watermark-text");
+
+                if (!text) {
+                    throw new Error(
+                        "Please enter watermark text."
+                    );
+                }
+
+                if (text.length > 200) {
+                    throw new Error(
+                        "Watermark text must be at most 200 characters."
+                    );
+                }
+
+                params.set("text", text);
+
+                params.set(
+                    "position",
+                    value("watermark-position")
+                );
+
+                params.set(
+                    "opacity",
+                    String(
+                        numberValue(
+                            "watermark-opacity",
+                            0,
+                            100,
+                            true
+                        )
+                    )
+                );
+
+                params.set(
+                    "font_size",
+                    String(
+                        numberValue(
+                            "watermark-font-size",
+                            1,
+                            500,
+                            true
+                        )
+                    )
+                );
+
                 break;
+            }
 
             case "convert":
                 params.set("format", value("output-format"));

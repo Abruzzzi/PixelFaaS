@@ -509,7 +509,11 @@ const parameterIds = [
     "crop-top",
     "crop-right",
     "crop-bottom",
-    "output-format"
+    "output-format",
+    "watermark-text",
+    "watermark-position",
+    "watermark-opacity",
+    "watermark-font-size"
 ];
 
 for (const id of parameterIds) {
@@ -525,6 +529,23 @@ for (const id of parameterIds) {
 
     element.addEventListener("input", changed);
     element.addEventListener("change", changed);
+}
+
+const watermarkOpacity = get("watermark-opacity");
+const opacityValue = get("opacity-value");
+
+if (watermarkOpacity && opacityValue) {
+    const updateOpacityValue = () => {
+        opacityValue.textContent =
+            watermarkOpacity.value + "%";
+    };
+
+    watermarkOpacity.addEventListener(
+        "input",
+        updateOpacityValue
+    );
+
+    updateOpacityValue();
 }
 
 if (processButton) {
