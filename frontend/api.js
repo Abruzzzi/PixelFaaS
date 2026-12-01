@@ -1,11 +1,11 @@
 window.PixelFaaSAPI = (() => {
     const endpoints = {
-        resize: "",
-        watermark: "",
-        convert: "",
-        compress: "",
-        filter: "",
-        crop: ""
+        resize: "/function/resize",
+        watermark: "/function/watermark",
+        convert: "/function/convert",
+        compress: "/function/compress",
+        filter: "/function/filter",
+        crop: "/function/crop"
     };
 
     function value(id) {

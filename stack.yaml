@@ -1,10 +1,48 @@
 version: 1.0
+
 provider:
   name: openfaas
   gateway: http://localhost:8080
+
 functions:
-  image-process:
+  resize:
     lang: python3-http
     handler: ./image-process
-    image: og4real/image-process:v1
+    image: og4real/image-process:v3
+    environment:
+      OPERATION: resize
 
+  convert:
+    lang: python3-http
+    handler: ./image-process
+    image: og4real/image-process:v3
+    environment:
+      OPERATION: convert
+
+  watermark:
+    lang: python3-http
+    handler: ./image-process
+    image: og4real/image-process:v3
+    environment:
+      OPERATION: watermark
+
+  compress:
+    lang: python3-http
+    handler: ./image-process
+    image: og4real/image-process:v3
+    environment:
+      OPERATION: compress
+
+  filter:
+    lang: python3-http
+    handler: ./image-process
+    image: og4real/image-process:v3
+    environment:
+      OPERATION: filter
+
+  crop:
+    lang: python3-http
+    handler: ./image-process
+    image: og4real/image-process:v3
+    environment:
+      OPERATION: crop
